@@ -58,13 +58,20 @@ Progress for the trainer campaign, season pass claims, and arcade cosmetics is s
 - Applied a unified visual refresh across the home page, menus, arcade, and match screens.
 
 
-## Ability Arena (new)
+## Ability Arena
 
-- Build a saved custom ability deck with up to three named cards.
-- Card effects are selected from tested, bounded effect modules rather than arbitrary scripts. Current modules: Aegis Ward (protect one friendly piece from one capture) and Energy Surge (restore one energy, up to five).
-- Customize the card name and target (any friendly piece or king only).
-- Deck balance is capped at 8 points; matches begin with 4 energy; each card can be used once per game. Aegis Ward costs 2 energy and blocks one capture only.
-- Create or join a private online Ability Arena room with a room code. Each player brings their own locally saved deck.
-- Decks are stored in this browser's localStorage and do not sync between devices.
+- Forge up to three named abilities by combining an automatic trigger with custom effect modules.
+- Triggers: after your move, when you capture a piece, when you give check, or when either side captures.
+- Effect modules: gain 1 or 2 energy, shield the piece you just moved, or combine an energy gain with a shield.
+- Choose whether each ability triggers once or twice per game. Each trigger/effect/limit combination has a calculated point cost; decks are capped at 8 points.
+- Effects trigger automatically during online Ability Arena matches. This is a safe, controlled effect composer rather than an arbitrary JavaScript editor.
+- Create or join a private online Ability Arena room with a room code. Each player brings their own locally saved deck; decks do not sync between devices.
 
 Ability Arena is an experimental first release. It uses the existing PeerJS private-room connection and has not been load-tested across multiple browsers/devices.
+
+### Ability Forge: custom trigger + effect combinations
+- Abilities are now built by combining a trigger condition with an effect, rather than selecting a fixed prebuilt card.
+- Trigger conditions: after your move, when you capture, when you give check, or when either side captures.
+- Effects: gain energy, gain extra energy, shield the piece you just moved, or combine an energy gain with a shield.
+- Choose whether the ability can trigger once or twice per game. Every combination has a point cost; decks remain limited to 3 cards and 8 total points.
+- Triggered effects activate automatically in online Ability Arena matches. This is a controlled effect builder, not an arbitrary JavaScript/code editor; that keeps custom cards safe and testable.
