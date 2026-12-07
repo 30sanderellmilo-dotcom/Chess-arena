@@ -56,3 +56,15 @@ Progress for the trainer campaign, season pass claims, and arcade cosmetics is s
 - Rebuilt Check or Not? as a six-position visual board-reading challenge. Players inspect a real chessboard and identify whether White, Black, or neither king is in check.
 - Added a visible AI thinking state and a longer minimum think delay that scales with difficulty (about 2.6–5.2 seconds before the move is played, plus any search time).
 - Applied a unified visual refresh across the home page, menus, arcade, and match screens.
+
+
+## Ability Arena (new)
+
+- Build a saved custom ability deck with up to three named cards.
+- Card effects are selected from tested, bounded effect modules rather than arbitrary scripts. Current modules: Aegis Ward (protect one friendly piece from one capture) and Energy Surge (restore one energy, up to five).
+- Customize the card name and target (any friendly piece or king only).
+- Deck balance is capped at 8 points; matches begin with 4 energy; each card can be used once per game. Aegis Ward costs 2 energy and blocks one capture only.
+- Create or join a private online Ability Arena room with a room code. Each player brings their own locally saved deck.
+- Decks are stored in this browser's localStorage and do not sync between devices.
+
+Ability Arena is an experimental first release. It uses the existing PeerJS private-room connection and has not been load-tested across multiple browsers/devices.
