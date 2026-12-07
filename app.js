@@ -353,7 +353,7 @@
   // Online four-player chess: host-relayed moves on a cross-shaped 14x14 board.
   const fourColors=['red','blue','yellow','green'];
   const fourNames={red:'Red',blue:'Blue',yellow:'Yellow',green:'Green'};
-  const fourGlyph={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+  const fourGlyph={K:'♔︎',Q:'♕︎',R:'♖︎',B:'♗︎',N:'♘︎',P:'♙︎'};
   let fourState=null;
   const fourNet={active:false,host:false,seat:null,room:'',connections:[],conn:null,assigned:new Map(),ready:false,players:1};
   function fourNotice(msg,error=false){const el=$('fourOnlineStatus');el.textContent=msg;el.classList.remove('hidden');el.style.background=error?'#382526':'#222d25';el.style.borderColor=error?'#874c4c':'#506b43'}
