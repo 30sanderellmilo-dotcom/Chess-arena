@@ -49,3 +49,10 @@ With Node.js installed, run `node test.js`.
 - The home screen, arcade, trainer cards, pass track, and puzzle UI received a visual refresh.
 
 Progress for the trainer campaign, season pass claims, and arcade cosmetics is saved in this browser's local storage. It is not yet synced across devices or accounts. The existing daily leaderboard remains local to this browser.
+
+## Season 01 interface refresh
+- Promoted Trainer League, Puzzle Rush, and Season Pass into large featured cards directly beneath the home hero.
+- Simplified the quick-launch row to everyday play actions and Daily Gauntlet.
+- Rebuilt Check or Not? as a six-position visual board-reading challenge. Players inspect a real chessboard and identify whether White, Black, or neither king is in check.
+- Added a visible AI thinking state and a longer minimum think delay that scales with difficulty (about 2.6–5.2 seconds before the move is played, plus any search time).
+- Applied a unified visual refresh across the home page, menus, arcade, and match screens.
