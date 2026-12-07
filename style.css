@@ -113,3 +113,20 @@ body{background:radial-gradient(ellipse at 12% 4%,#233c5a55,transparent 34%),rad
 .square.drag-source .piece{transform:scale(1.13) translateY(-3px);filter:drop-shadow(0 7px 5px #0009)}
 .square:has(.piece):active{cursor:grabbing}
 .four-piece{font-family:'DejaVu Sans','Segoe UI Symbol',serif;font-weight:900;-webkit-text-stroke:.8px #17202a;text-shadow:0 2px 2px #0008}
+
+/* Precision drag interaction: a true pointer-following piece with a clear legal-drop target. */
+.chessboard{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.chessboard .square{touch-action:none;position:relative}
+.square .piece{position:relative;z-index:2;display:block;font-family:'DejaVu Sans','Segoe UI Symbol',serif;font-size:clamp(34px,6.2vw,64px);font-weight:900;line-height:1;pointer-events:none;transform:translateY(-1px);-webkit-text-stroke:0}
+.square .piece.white{color:#fff9e9;-webkit-text-stroke:1.8px #27364a;text-shadow:0 1px 0 #27364a,0 3px 0 #27364a,0 5px 5px #0009;filter:drop-shadow(0 2px 2px #0009)}
+.square .piece.black{color:#111a27;-webkit-text-stroke:1.7px #f6edda;text-shadow:0 1px 0 #f6edda,0 3px 0 #f6edda,0 5px 5px #000b;filter:drop-shadow(0 2px 2px #000b)}
+.square.drag-source .piece{opacity:.18;transform:scale(.92)}
+.square.drag-over{outline:4px solid #d8ff83;outline-offset:-5px;z-index:3;box-shadow:inset 0 0 0 5px #b5ec63aa, inset 0 0 24px #d8ff8366}
+.square.drag-over:after{content:'DROP';position:absolute;z-index:5;left:50%;top:7px;transform:translateX(-50%);padding:3px 6px;border-radius:4px;background:#142316;color:#e8ffb9;font:900 8px 'Space Grotesk';letter-spacing:1px;pointer-events:none}
+.drag-ghost{position:fixed;z-index:99999;left:0;top:0;width:clamp(58px,8vw,82px);height:clamp(58px,8vw,82px);display:grid;place-items:center;transform:translate(-50%,-50%) scale(1.12);font:900 clamp(48px,7vw,72px)/1 'DejaVu Sans','Segoe UI Symbol',serif;pointer-events:none;will-change:left,top,transform;filter:drop-shadow(0 10px 9px #000b);text-shadow:0 3px 0 #0007}
+.drag-ghost.white{color:#fff9e9;-webkit-text-stroke:2px #26364a}
+.drag-ghost.black{color:#101927;-webkit-text-stroke:2px #fff0d3}
+.drag-ghost.snap-back{transition:left .22s cubic-bezier(.2,.8,.2,1),top .22s cubic-bezier(.2,.8,.2,1),transform .22s ease,opacity .22s ease!important}
+.drag-ghost.drop-vanish{transition:opacity .1s ease,transform .1s ease!important;opacity:0;transform:translate(-50%,-50%) scale(1.35)}
+body.piece-dragging,body.piece-dragging *{cursor:grabbing!important}
+@media(max-width:720px){.drag-ghost{width:64px;height:64px;font-size:56px}.square.drag-over:after{font-size:7px}}
