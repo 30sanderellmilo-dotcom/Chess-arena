@@ -40,3 +40,12 @@ With Node.js installed, run `node test.js`.
 - Removed local human-vs-human play. Human matches are online; solo play is against bots.
 - Added online four-player rooms on a 14×14 cross-shaped board. The room creator is Red; up to three friends join with the room code and are assigned Blue, Yellow, and Green. Moves are relayed by the room host. Pawns advance toward the center, promote to queens at the far edge, and capturing a king eliminates that army. The last remaining army wins.
 - Four-player rooms use PeerJS public cloud signaling and a host-authoritative peer relay. This is private friend-room play, not ranked matchmaking or a hardened competitive server. The arcade ruleset does not implement check or castling.
+
+## Season 01 update
+- AI opponents now have a deliberate minimum response delay (about 1.25 seconds, increasing with difficulty) so moves are readable rather than near-instant.
+- Trainer League adds a seven-rival solo campaign. Defeat each trainer to unlock the next and earn 90 XP.
+- Arena Season Pass adds 20 free reward tiers. Season XP is cumulative and does not decrease when shop currency is spent.
+- Puzzle Rush is a playable board-based mate-in-one challenge with three lives, rather than another multiple-choice quiz.
+- The home screen, arcade, trainer cards, pass track, and puzzle UI received a visual refresh.
+
+Progress for the trainer campaign, season pass claims, and arcade cosmetics is saved in this browser's local storage. It is not yet synced across devices or accounts. The existing daily leaderboard remains local to this browser.
