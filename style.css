@@ -144,3 +144,43 @@ body.piece-dragging,body.piece-dragging *{cursor:grabbing!important}
 .drag-ghost.white .piece-art{color:#fffdf5;--piece-edge:#202735;--piece-cut:#202735}
 .drag-ghost.black .piece-art{color:#11151d;--piece-edge:#f5f0e4;--piece-cut:#f5f0e4}
 .puzzle-square .piece-art{width:82%;height:82%;margin:auto}
+
+/* Ability Arena rebuild: clear card actions and skippable guided intro */
+.ability-screen .ability-intro{align-items:center}
+.ability-screen .ability-intro .btn{white-space:nowrap}
+.ability-screen .ability-form{grid-template-columns:1.1fr 1.8fr .9fr .8fr auto!important}
+.ability-screen .ability-form label{font-size:10px}
+.ability-screen .ability-budget strong{color:#d9f4a5}
+.ability-custom-card{display:flex;flex-direction:column;gap:6px;min-height:165px}
+.ability-custom-card .ability-card-icon{font-size:30px}
+.ability-custom-card small{line-height:1.45}
+.ability-match-cards{grid-template-columns:1fr}
+.ability-match-button{display:grid;gap:5px;text-align:left;padding:11px 12px;border:1px solid #526b78;border-radius:10px;background:#102137;color:#eef4f9;cursor:pointer}
+.ability-match-button b{font:700 12px 'Space Grotesk';color:#f4f7fb}
+.ability-match-button small{font-size:10px;line-height:1.4;color:#afc0d0}
+.ability-match-button span{font:800 9px 'Space Grotesk';letter-spacing:.7px;color:#d9f4a5}
+.ability-match-button.selected{border-color:#c5ec8e;background:#263b35;box-shadow:0 0 0 2px #c5ec8e25}
+.ability-match-button:disabled{opacity:.4;cursor:not-allowed}
+#abilityMatchHint{display:block;color:#b6c6d5;font-size:10px;line-height:1.5}
+#abilityMatchHint button{margin-left:7px;border:1px solid #62788b;border-radius:6px;padding:4px 8px;background:#26394e;color:#fff;cursor:pointer}
+.ability-tutorial{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:#050b14d9;backdrop-filter:blur(8px)}
+.ability-tutorial.hidden{display:none}
+.ability-tutorial-card{width:min(100%,490px);padding:25px;border:1px solid #506b70;border-radius:20px;background:linear-gradient(145deg,#1b3042,#101b2b);box-shadow:0 30px 100px #0009;color:#f5f8fc}
+.ability-tutorial-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:800 9px 'Space Grotesk';letter-spacing:1.2px;color:#d9f4a5}
+.ability-tutorial-skip{border:0;background:transparent;color:#b7c5d4;font:600 11px 'DM Sans';cursor:pointer}
+.ability-tutorial-count{margin-top:30px;color:#9fb3c5;font:800 10px 'Space Grotesk';letter-spacing:1px}
+.ability-tutorial-icon{display:grid;place-items:center;width:64px;height:64px;margin:14px 0;border-radius:18px;background:#c9f28e1b;color:#d9f4a5;font-size:36px}
+.ability-tutorial-card h2{margin:8px 0;font:700 28px 'Space Grotesk'}
+.ability-tutorial-card p{min-height:62px;color:#b7c6d4;font-size:14px;line-height:1.65}
+.ability-tutorial-dots{display:flex;gap:7px;margin:24px 0}
+.ability-tutorial-dots i{width:22px;height:5px;border-radius:9px;background:#405369}
+.ability-tutorial-dots i.active{background:#c5ec8e;width:38px}
+.ability-tutorial-actions{display:flex;justify-content:flex-end}
+@media(max-width:1000px){.ability-screen .ability-form{grid-template-columns:1fr 1fr!important}}
+@media(max-width:600px){.ability-screen .ability-form{grid-template-columns:1fr!important}.ability-screen .ability-intro{align-items:flex-start;flex-direction:column}.ability-tutorial-card{padding:20px}}
+/* Puzzle Rush: full 8x8 board, rank 8 at the top, shared Staunton SVG artwork. */
+.puzzle-board{width:min(100%,510px);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1/1;}
+.puzzle-square{min-width:0;min-height:0;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;}
+.puzzle-square .piece-art{display:block;width:82%;height:82%;margin:0;}
+.puzzle-square.white-piece .piece-art{color:#fffdf4;--piece-cut:#263142;filter:drop-shadow(0 1px 1px #17202c);}
+.puzzle-square.black-piece .piece-art{color:#202735;--piece-cut:#f0e8d8;filter:drop-shadow(0 1px 1px #fff8);}
