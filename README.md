@@ -5,8 +5,8 @@ A responsive, static chess website built with plain HTML, CSS and JavaScript. No
 ## Features
 - Landing page and separate game setup flow
 - Play against seven AI difficulty levels (AI search runs in a Web Worker where supported)
-- Local two-player games
-- Private online rooms using PeerJS peer-to-peer data connections; share the five-character room code
+- Private online 1v1 rooms using PeerJS peer-to-peer data connections; share the five-character room code
+- Online four-player rooms for four remote devices, with host-relayed moves and seat assignment
 - Responsive board, legal move highlighting, promotion picker, move list, board flip, clocks and draw/resign controls
 - Built-in variants: Standard, Chess960, King of the Hill, Three-Check, Crazyhouse, Atomic, Antichess, Horde and Racing Kings
 
@@ -33,3 +33,10 @@ With Node.js installed, run `node test.js`.
 - `ai.js`, `worker.js`: original computer opponent and worker wrapper
 - `custom.js`: extension point for custom variants
 - `test.js`: original perft regression tests
+
+## Latest Arcade update
+- Redesigned the home screen with quick-launch tiles for classic chess, online four-player chess, the daily gauntlet, and leaderboard.
+- Standard chess uses one shared piece glyph set for both sides; only the finish/color changes between White and Black.
+- Removed local human-vs-human play. Human matches are online; solo play is against bots.
+- Added online four-player rooms on a 14×14 cross-shaped board. The room creator is Red; up to three friends join with the room code and are assigned Blue, Yellow, and Green. Moves are relayed by the room host. Pawns advance toward the center, promote to queens at the far edge, and capturing a king eliminates that army. The last remaining army wins.
+- Four-player rooms use PeerJS public cloud signaling and a host-authoritative peer relay. This is private friend-room play, not ranked matchmaking or a hardened competitive server. The arcade ruleset does not implement check or castling.
